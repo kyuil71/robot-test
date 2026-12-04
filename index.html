@@ -187,7 +187,7 @@ body.duel .snd-chip{top:auto;bottom:calc(var(--padH,120px) + 10px)}
 .d-mv small{font-size:10px;color:var(--muted)}
 .d-mv.on{background:#3d3020;border-color:var(--amber)}
 .d-mv:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-.d-acts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.d-acts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .d-acts .d-key{order:var(--o7)}
 @media (max-width:620px){ .d-acts{grid-template-columns:repeat(5,minmax(0,1fr))} .d-acts .d-key{order:var(--o5)} .d-key{height:clamp(38px,5.4vh,46px)} }
 .d-key{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;min-width:0;height:clamp(40px,6.2vh,52px);border-radius:8px;
@@ -223,6 +223,11 @@ body.duel .snd-chip{top:auto;bottom:calc(var(--padH,120px) + 10px)}
 .d-seg button[aria-disabled="true"]{opacity:.3;cursor:not-allowed}
 .d-setup{position:fixed;z-index:40}
 .d-card .cta{flex:none}
+.d-stage{display:grid;gap:7px;text-align:left;padding:10px 12px;border-radius:9px;background:#24201b;border:1px solid #4a3f37;font-size:12.5px;color:var(--muted)}
+.d-stage .pips{display:flex;gap:4px}.d-stage .pips i{flex:1;height:6px;border-radius:3px;background:#3a332c}.d-stage .pips i.on{background:var(--amber)}.d-stage .pips i.cur{background:#ffb347;box-shadow:0 0 6px #ffb347}
+.d-stage b{color:#f3e9da;font-weight:600}.d-stage .bars{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;font-size:11.5px}
+.d-stage .bars s{display:block;height:5px;border-radius:3px;background:#3a332c;overflow:hidden;text-decoration:none}.d-stage .bars s u{display:block;height:100%;background:#c98b4a}
+.d-stage .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.d-stage button{font:inherit;font-size:11.5px;color:var(--muted);background:none;border:1px solid #4a3f37;border-radius:7px;padding:3px 8px;cursor:pointer}
 .d-habit{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted);text-align:left;padding:10px 12px;border-radius:9px;background:#24201b;border:1px solid #4a3f37}
 .d-habit b{color:var(--amber);font-weight:600}
 .d-habit span{font-size:11px}
@@ -246,10 +251,9 @@ body.duel .snd-chip{top:auto;bottom:calc(var(--padH,120px) + 10px)}
     <div class="d-result d-setup" id="dSetup" role="dialog" aria-label="결투 준비">
       <div class="d-card">
         <h3>결투 준비</h3>
-        <p>캐릭터 다섯 명 중에서 나와 상대를 고르세요.</p>
+        <p>내 캐릭터를 고르세요. 이기면 다음 단계로 올라가고, 단계마다 AI가 다른 상대를 내보냅니다.</p>
         <div class="d-opt"><span>내 캐릭터 (왼쪽)</span><div class="d-seg g4 d-pickP"></div></div>
-        <div class="d-opt"><span>상대 캐릭터 (오른쪽 · 컴퓨터)</span><div class="d-seg g4 d-pickO"></div></div>
-        <div class="d-opt"><span>상대 실력</span><div class="d-seg d-diffS"></div></div>
+        <div class="d-opt"><span>상대 (AI가 단계에 맞춰 배정)</span><div class="d-stage"></div></div>
         <div class="btns" style="display:flex;gap:8px"><button type="button" class="cta" id="dStart">결투 시작</button><button type="button" class="cta ghost" id="dCancel">취소</button></div>
       </div>
     </div>
@@ -297,7 +301,7 @@ body.duel .snd-chip{top:auto;bottom:calc(var(--padH,120px) + 10px)}
           </div>
           <div class="d-acts" id="dKeys"></div>
         </div>
-        <div class="d-legend"><span>◀ ▶ 누르고 있으면 이동 · 화면을 끌면 회전, 두 손가락으로 확대</span><span>● 큰 기술</span></div>
+        <div class="d-legend"><span>◀ ▶ 누르고 있으면 이동 · 화면을 끌면 회전, 두 손가락으로 확대</span><span>Q 가드 · W 슬립 · E 위빙 · R 체크 · F 백스텝 · ● 큰 기술</span></div>
       </div>
       <div class="d-result" id="dResult">
         <div class="d-card">
@@ -305,8 +309,7 @@ body.duel .snd-chip{top:auto;bottom:calc(var(--padH,120px) + 10px)}
           <p id="dResSub"></p>
           <p class="d-habit" id="dHabit"></p>
           <div class="d-opt"><span>내 캐릭터 (왼쪽)</span><div class="d-seg g4 d-pickP"></div></div>
-          <div class="d-opt"><span>상대 캐릭터 (오른쪽 · 컴퓨터)</span><div class="d-seg g4 d-pickO"></div></div>
-          <div class="d-opt"><span>상대 실력</span><div class="d-seg d-diffS"></div></div>
+          <div class="d-opt"><span>상대 (AI가 단계에 맞춰 배정)</span><div class="d-stage"></div></div>
           <div class="btns" style="display:flex;gap:8px"><button type="button" class="cta" id="dAgain">다시 결투</button><button type="button" class="cta ghost" id="dLeave">연습 모드로</button></div>
         </div>
       </div>
@@ -316,7 +319,7 @@ body.duel .snd-chip{top:auto;bottom:calc(var(--padH,120px) + 10px)}
   <aside class="rail">
     <div class="brand"><h1>무술 수련장</h1><span id="brandTag">ARMOR_SUIT · 16 MOTIONS</span></div>
     <button type="button" class="install-btn" id="installGo" hidden><span><b>앱으로 설치</b><br><small>홈 화면 아이콘 · 전체 화면 · 인터넷 없이도 실행</small></span><span aria-hidden="true">↓</span></button>
-    <button type="button" class="duel-btn" id="duelGo"><span><b>결투 모드</b><br><small>캐릭터 5명 중 골라서 · 컴퓨터 대전</small></span><span aria-hidden="true">→</span></button>
+    <button type="button" class="duel-btn" id="duelGo"><span><b>결투 모드</b><br><small>5단계 승급전 · 배우는 AI</small></span><span aria-hidden="true">→</span></button>
     <dl class="tally">
       <div><dt>총 동작</dt><dd id="tTotal">0</dd></div>
       <div><dt>타격</dt><dd id="tStrike">0</dd></div>
@@ -741,7 +744,7 @@ const CHARS = {
   irobny:{file:'irobny.glb',  name:'RED ARMOR', ko:'레드 아머', voice:'m'},
   sentinel:{file:'sentinel.glb', name:'SENTINEL', ko:'센티널', voice:'m'},
 };
-const BUILD = '202611251040';
+const BUILD = '202612041730';
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);   // compressed models (red armor)
 const cache = {};
 function fetchChar(key){
@@ -1006,28 +1009,98 @@ Object.defineProperties(window.__dojo, {mixer:{get:()=>mixer}, actions:{get:()=>
 // ======================= DUEL MODE =======================
 // Frame data per technique (seconds). Impact times come from the motion itself (fastest hand/foot frame).
 const DM = {
-  jab:        {ko:'잽',        k:'1', type:'punch', zone:'head', dmg:4,  cd:0.55, rest:0.15, reach:1.30, kb:0.06},
-  cross:      {ko:'크로스', k:'2', type:'punch', zone:'head', dmg:7,  cd:0.95, rest:0.25, reach:1.30, kb:0.10},
-  hook:       {ko:'훅',        k:'3', type:'punch', zone:'head', dmg:9,  cd:1.40, rest:0.35, reach:1.20, kb:0.12},
-  combo4:     {ko:'4연타',     k:'4', type:'punch', zone:'head', dmg:13, cd:3.00, rest:0.60, reach:1.30, kb:0.06, heavy:true},
-  elbow:      {ko:'팔꿈치',    k:'5', type:'punch', zone:'head', dmg:12, cd:2.20, rest:0.50, reach:1.10, kb:0.10},
-  bodyonetwo: {ko:'바디원투',  k:'6', type:'punch', zone:'body', dmg:10, cd:1.80, rest:0.40, reach:1.25, kb:0.08},
-  frontkick:  {ko:'앞차기',    k:'7', type:'kick',  zone:'body', dmg:10, cd:2.00, rest:0.60, reach:1.50, kb:0.30},
-  roundhouse: {ko:'돌려차기',  k:'8', type:'kick',  zone:'head', dmg:16, cd:3.60, rest:0.95, reach:1.50, kb:0.25, heavy:true, kd:0.45},
-  sidekick:   {ko:'옆차기',    k:'9', type:'kick',  zone:'body', dmg:13, cd:2.80, rest:0.80, reach:1.60, kb:0.40, heavy:true, kd:0.25},
-  spinback:   {ko:'뒤돌려',    k:'0', type:'kick',  zone:'head', dmg:18, cd:4.50, rest:1.10, reach:1.55, kb:0.30, heavy:true, kd:0.55},
-  lowkick:    {ko:'로우킥',    k:'T', type:'kick',  zone:'low',  dmg:8,  cd:1.60, rest:0.45, reach:1.35, kb:0.05},
-  knee:       {ko:'무릎',      k:'Y', type:'kick',  zone:'body', dmg:12, cd:2.40, rest:0.60, reach:1.05, kb:0.18},
-  block:      {ko:'막기',      k:'Q', type:'def', cd:0.90, rest:0.20},
-  dodge:      {ko:'피하기',    k:'W', type:'def', cd:2.20, rest:0.30},
+  // attacks: line = how the strike travels, which decides what defence beats it (boxing / muay thai / kickboxing rules of thumb)
+  jab:        {ko:'잽',        k:'1', type:'punch', zone:'head', line:'straight', dmg:4,  cd:0.55, rest:0.15, reach:1.30, kb:0.06},
+  cross:      {ko:'크로스',    k:'2', type:'punch', zone:'head', line:'straight', dmg:7,  cd:0.95, rest:0.25, reach:1.30, kb:0.10},
+  hook:       {ko:'훅',        k:'3', type:'punch', zone:'head', line:'round',    dmg:9,  cd:1.40, rest:0.35, reach:1.20, kb:0.12},
+  bodyonetwo: {ko:'바디 원투', k:'4', type:'punch', zone:'body', line:'body',     dmg:10, cd:1.80, rest:0.40, reach:1.25, kb:0.08},
+  elbow:      {ko:'팔꿈치',    k:'5', type:'punch', zone:'head', line:'round',    dmg:12, cd:2.20, rest:0.50, reach:1.10, kb:0.10},
+  knee:       {ko:'무릎',      k:'6', type:'kick',  zone:'body', line:'rise',     dmg:12, cd:2.40, rest:0.60, reach:1.05, kb:0.18},
+  frontkick:  {ko:'앞차기',    k:'7', type:'kick',  zone:'body', line:'thrust',   dmg:10, cd:2.00, rest:0.60, reach:1.50, kb:0.30},
+  lowkick:    {ko:'로우킥',    k:'8', type:'kick',  zone:'low',  line:'low',      dmg:8,  cd:1.60, rest:0.45, reach:1.35, kb:0.05},
+  roundhouse: {ko:'하이킥',    k:'9', type:'kick',  zone:'head', line:'highkick', dmg:16, cd:3.60, rest:0.95, reach:1.50, kb:0.25, heavy:true, kd:0.45},
+  sidekick:   {ko:'옆차기',    k:'0', type:'kick',  zone:'body', line:'thrust',   dmg:13, cd:2.80, rest:0.80, reach:1.60, kb:0.40, heavy:true, kd:0.25},
+  // defences: guard is the clip; the four evasions move the real joints, so a slipped head is really out of the fist's path
+  block:      {ko:'가드',      k:'Q', type:'def', cd:0.90, rest:0.20, tip:'주먹·높은 발차기를 팔로 막음 (로우킥은 못 막음)'},
+  slip:       {ko:'슬립',      k:'W', type:'def', proc:'slip',  dur:0.55, cd:0.90, rest:0.10, tip:'머리를 옆으로 빼서 잽·크로스를 흘림'},
+  weave:      {ko:'위빙',      k:'E', type:'def', proc:'weave', dur:0.80, cd:1.30, rest:0.15, tip:'무릎을 굽혀 훅·하이킥 아래로 빠져나감'},
+  check:      {ko:'체크',      k:'R', type:'def', proc:'check', dur:0.70, cd:1.40, rest:0.20, tip:'앞다리 정강이를 들어 로우킥을 막음'},
+  backstep:   {ko:'백스텝',    k:'F', type:'def', proc:'back',  dur:0.60, cd:1.80, rest:0.20, tip:'뒤로 빠져 사거리 밖으로'},
 };
-const PAD5 = ['jab','cross','hook','combo4','elbow','bodyonetwo','frontkick','roundhouse','sidekick','spinback','lowkick','knee','block','dodge'];
-const PAD_ORDER = ['jab','cross','hook','combo4','elbow','bodyonetwo','block','frontkick','roundhouse','sidekick','spinback','lowkick','knee','dodge'];
-const DIFF = {
-  easy:   {ko:'쉬움',   react:0.15, delay:0.32, think:[1.3,2.4], wait:0.35, punish:0.2, read:0.15},
-  normal: {ko:'보통',   react:0.35, delay:0.24, think:[0.8,1.6], wait:0.25, punish:0.5, read:0.55},
-  hard:   {ko:'어려움', react:0.58, delay:0.17, think:[0.45,1.0], wait:0.12, punish:0.85, read:0.9},
+// which evasion beats which strike: ok = clean miss (counter chance), part = softened, bad = moving into it
+const DEF_RULES = {
+  slip:     {ok:['jab','cross'], part:['frontkick'], bad:['hook','elbow'], msg:'슬립!'},
+  weave:    {ok:['hook','elbow','roundhouse','jab','cross'], part:[], bad:['knee','frontkick','bodyonetwo'], msg:'위빙!'},
+  check:    {ok:['lowkick'], part:['frontkick','sidekick','knee','bodyonetwo'], bad:['roundhouse'], msg:'체크!'},
+  backstep: {ok:'all', part:[], bad:[], msg:'백스텝!'},
 };
+const ATTACKS = Object.keys(DM).filter(id=>DM[id].type!=='def'), DEFENCES = Object.keys(DM).filter(id=>DM[id].type==='def');
+// what a coach would say: the known-good answer to each strike (the AI starts from this and corrects it by experience)
+function ruleScore(kind, id){
+  if (kind==='block') return DM[id].zone==='low' ? 0.05 : id==='roundhouse' ? 0.6 : 0.7;
+  const R = DEF_RULES[kind]; if (R.ok==='all') return 0.75;
+  return R.ok.includes(id) ? 0.95 : R.part.includes(id) ? 0.5 : R.bad.includes(id) ? 0.05 : 0.25;
+}
+const PAD5 = ['jab','cross','hook','bodyonetwo','elbow','knee','frontkick','lowkick','roundhouse','sidekick','block','slip','weave','check','backstep'];
+const PAD_ORDER = ['jab','cross','hook','bodyonetwo','elbow','knee','block','slip','frontkick','lowkick','roundhouse','sidekick','weave','check','backstep'];
+// five stages: each has its own opponent and fighting style; winning moves you up one stage
+const STAGES = [
+  {n:1, key:'armor',    title:'수련생',      react:0.35, delay:0.24, think:[0.8,1.6],  wait:0.25, punish:0.50, read:0.55, pow:1.00, guard:1.00, hp:100, know:0.40, speed:1.00, evade:1.0, note:'기본기 위주, 반응이 느림'},
+  {n:2, key:'girl',     title:'스피드 파이터', react:0.46, delay:0.21, think:[0.65,1.3], wait:0.20, punish:0.60, read:0.65, pow:0.95, guard:1.00, hp:100, know:0.55, speed:0.85, evade:1.5, note:'빠른 연타와 슬립·위빙'},
+  {n:3, key:'male',     title:'파워 복서',   react:0.52, delay:0.19, think:[0.6,1.2],  wait:0.18, punish:0.72, read:0.75, pow:1.22, guard:0.95, hp:110, know:0.68, speed:1.00, evade:1.0, note:'한 방이 무거움'},
+  {n:4, key:'sentinel', title:'철벽 수비수', react:0.64, delay:0.17, think:[0.5,1.05], wait:0.14, punish:0.82, read:0.85, pow:1.10, guard:0.72, hp:120, know:0.80, speed:0.95, evade:1.2, note:'가드가 단단하고 체크가 정확함'},
+  {n:5, key:'irobny',   title:'챔피언',      react:0.75, delay:0.14, think:[0.35,0.8], wait:0.08, punish:0.92, read:0.95, pow:1.25, guard:0.80, hp:130, know:0.90, speed:0.85, evade:1.4, note:'모든 면에서 최고 수준'},
+];
+// the AI's fighting memory: which defence actually worked against which of your strikes, which of its strikes land, how many bouts it has fought
+const Brain = (()=>{
+  const KEY = 'dojo-brain-v1', fresh = ()=>({v:1, bouts:0, wins:0, def:{}, atk:{}, seen:{}});
+  let B = null; try { B = JSON.parse(localStorage.getItem(KEY)); } catch(_){}
+  if (!B || B.v !== 1) B = fresh();
+  const save = ()=>{ try { localStorage.setItem(KEY, JSON.stringify(B)); } catch(_){} };
+  return {
+    get data(){ return B; },
+    exp(){ return Math.min(1, B.bouts / 12); },                  // 0..1, grows with every bout fought
+    // how much of your striking is this one technique (it prepares for what you throw most)
+    noteSeen(id){ const S = (B.seen ||= {}); for (const k in S) S[k] *= 0.995; S[id] = (S[id]||0) + 1; },
+    share(id){ const S = B.seen || {}, t = Object.values(S).reduce((a,b)=>a+b, 0); return t > 4 ? (S[id]||0)/t : 0; },
+    defStat(id, kind){ const r = (B.def[id] ||= {}); return r[kind] ||= [0, 0]; },
+    noteDef(id, kind, ok){ const s = this.defStat(id, kind); s[0] = s[0]*0.97 + (ok?1:0); s[1] = s[1]*0.97 + 1; },
+    noteAtk(id, landed){ const s = (B.atk[id] ||= [0, 0]); s[0] = s[0]*0.98 + (landed?1:0); s[1] = s[1]*0.98 + 1; },
+    atkRate(id){ const s = B.atk[id]; return s ? (s[0] + 1) / (s[1] + 2) : 0.5; },
+    // value of a defence against a strike: the coach's rule weighted by stage knowledge, plus what it has seen itself
+    defValue(id, kind, know){ const s = B.def[id]?.[kind] || [0,0], W = 2 + know*8; return (s[0] + ruleScore(kind, id)*W) / (s[1] + W); },
+    endBout(won){ B.bouts++; if (won) B.wins++; save(); },
+    save, reset(){ B = fresh(); save(); },
+    best(){ // the clearest lesson so far, for the result card
+      let top = null;
+      for (const [id, r] of Object.entries(B.def)) for (const [k, s] of Object.entries(r)) if (s[1] >= 2){ const v = s[0]/s[1]; if (!top || v*Math.min(1,s[1]/4) > top.score) top = {id, k, v, score:v*Math.min(1,s[1]/4)}; }
+      let atk = null;
+      for (const [id, s] of Object.entries(B.atk)) if (s[1] >= 3){ const v = s[0]/s[1]; if (!atk || v > atk.v) atk = {id, v}; }
+      return {def:top, atk};
+    },
+  };
+})();
+const Ladder = (()=>{
+  const KEY = 'dojo-ladder-v1'; let L = {stage:1, best:1, cleared:false};
+  try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.stage) L = v; } catch(_){}
+  const save = ()=>{ try { localStorage.setItem(KEY, JSON.stringify(L)); } catch(_){} };
+  return { get stage(){ return Math.min(5, Math.max(1, L.stage)); }, get best(){ return L.best; }, get cleared(){ return L.cleared; },
+    win(){ const was = this.stage; if (was >= 5) L.cleared = true; L.stage = Math.min(5, was + 1); L.best = Math.max(L.best, L.stage); save(); return was; },
+    reset(){ L = {stage:1, best:L.best, cleared:L.cleared}; save(); } };
+})();
+function stageInfo(n = Ladder.stage){ return STAGES[n-1]; }
+// the AI chooses the opponent for the stage; if you picked that character yourself it sends the next one in line
+function stageOpponent(n = Ladder.stage, player = dSet.player){
+  const st = stageInfo(n); if (st.key !== player && CHARS[st.key]) return st.key;
+  for (let i=1;i<STAGES.length;i++){ const k = STAGES[(n-1+i) % STAGES.length].key; if (k !== player && CHARS[k]) return k; }
+  return CORDER.find(k=>k!==player);
+}
+// live AI settings: the stage's style, sharpened a little by experience
+function curAI(){
+  const st = duel && duel.stage ? duel.stage : stageInfo(), e = Brain.exp();
+  return Object.assign({}, st, {react:Math.min(0.95, st.react + 0.18*e), read:Math.min(0.98, st.read + 0.08*e),
+    delay:Math.max(0.09, st.delay - 0.06*e), know:Math.min(0.97, st.know + 0.12*e)});
+}
 const SPACING = 1.15, ARENA_X = 3.4;
 
 // ---------- habit reader: remembers what you tend to do next (2- and 1-step chains, slowly forgetting) ----------
@@ -1071,11 +1144,9 @@ const Habit = (()=>{
 })();
 const HNAME = m=>m==='fwd' ? '전진' : m==='back' ? '후퇴' : (DM[m]?.ko || m);
 let duel = null;
-const dSet = {player:'male', opp:'girl', diff:'normal'};
+const dSet = {player:'male'};
 const CORDER = ['armor','girl','male','irobny','sentinel'];
-try { const v = JSON.parse(localStorage.getItem('dojo-duel')||'null');
-  if (v && CHARS[v.player] && CHARS[v.opp] && v.player!==v.opp) Object.assign(dSet, {player:v.player, opp:v.opp});
-  if (v && v.diff) dSet.diff = v.diff; } catch(_){}
+try { const v = JSON.parse(localStorage.getItem('dojo-duel')||'null'); if (v && CHARS[v.player]) dSet.player = v.player; } catch(_){}
 
 // ---------- sound helpers specific to the duel ----------
 const SFX = (()=>{
@@ -1224,6 +1295,8 @@ class Fighter {
     this.actions = {}; for (const c of gltf.animations) this.actions[c.name] = this.mixer.clipAction(c);
     this.hips = findBone(this.root,'mixamorigHips','CC_Base_Hip');
     this.hb = Object.fromEntries(Object.entries(HB).map(([k,n])=>[k, findBone(this.root, ...n[0])]));
+    this.spine = [['mixamorigSpine','CC_Base_Waist'],['mixamorigSpine1','CC_Base_Spine01'],['mixamorigSpine2','CC_Base_Spine02']].map(n=>findBone(this.root, ...n)).filter(Boolean);
+    this.maxHp = 100; this.pow = 1; this.guardMul = 1; this.cdMul = 1; this.proc = null; this.counterUntil = 0;
     this.sb = {}; for (const id of Object.keys(DM)) if (DM[id].type!=='def') this.sb[id] = strikeBonesFor(this.root, id);
     this.steps = measureSteps(gltf, this);
     // one clip-uniform set per model, installed once: a compiled shader stays bound to the uniforms it was
@@ -1273,6 +1346,7 @@ class Fighter {
   lock(now, sec){ this.lockFrom = now; this.lockUntil = Math.max(this.lockUntil, now + sec); }
   onFinished(){
     const now = duel.time, s = this.state;
+    if (this.proc) return;                                       // evasions end on their own clock
     if (s==='attack' || s==='block' || s==='dodge'){ const r = DM[this.move]?.rest ?? 0.25; this.idle(0.28); this.lock(now, r); }
     else if (s==='hit'){ this.idle(0.3); this.lock(now, 0.18); }
     else if (s==='falling'){ if (this.ko){ this.state = 'ko'; return; } this.state = 'down'; this.downUntil = now + 0.7; }
@@ -1280,15 +1354,24 @@ class Fighter {
     else if (s==='bow' || s==='intro'){ this.idle(0.35); }
   }
   start(id, opp, now){
-    const m = DM[id]; if (!m || !this.actions[id]) return false;
+    const m = DM[id]; if (!m || (!m.proc && !this.actions[id])) return false;
     if (!this.canAct(now) || now < (this.ready[id]||0)) return false;
-    this.ready[id] = now + m.cd; this.move = id; this.lockFrom = now; this.walking = false;
+    this.ready[id] = now + m.cd*this.cdMul; this.move = id; this.lockFrom = now; this.walking = false;
+    if (m.proc){
+      // evasion: keep the guard stance and move the joints (see applyProc); backstep also takes a real step back
+      this.state = id; this.proc = {kind:m.proc, t0:now, end:now + m.dur, side:(this.slipSide = -(this.slipSide||1))};
+      this.lockUntil = now + m.dur + m.rest;
+      if (m.proc==='back'){ this.play('stepback', {fade:0.08, ts:1.5}); this.slide = {from:this.x, to:clampX(this.x - this.face*0.55), t0:now, d:0.42}; Sound.ready && Sound.step(0.6); }
+      else if (this.curName!=='idle') this.play('idle', {fade:0.1, loop:true});
+      if (m.proc==='weave' || m.proc==='slip') Sound.ready && Sound.whoosh(0.35, false);
+      if (!this.cpu) Habit.record(id, now);
+      return true;
+    }
     const a = this.play(id, {fade:0.1});
     const dur = a.getClip().duration; this.lockUntil = now + dur + m.rest;
     if (m.type==='def'){
       this.state = id;
       if (!this.cpu) Habit.record(id, now);
-      if (id==='dodge') this.slide = {from:this.x, to:clampX(this.x + this.side*0.35), t0:now, d:0.45};
       return true;
     }
     this.state = 'attack';
@@ -1322,12 +1405,15 @@ class Fighter {
       // a kick aimed high that brushes the thigh on the way up still gets to land on its target
       if (zone==='low' && DM[this.move].zone!=='low' && t <= w.t1){ w.low = true; zone = null; }
       if (zone){ w.done = true; resolveHit(this, opp, this.move, w.dmg, w.last, zone); }
-      else if (t > w.t1){ w.done = true; if (w.low) resolveHit(this, opp, this.move, w.dmg, w.last, 'low'); else noteWhiff(this); }
+      else if (t > w.t1){ w.done = true;
+        if (w.low) resolveHit(this, opp, this.move, w.dmg, w.last, 'low');
+        else if (wrongEvade(opp, this.move, duel.time)) resolveHit(this, opp, this.move, w.dmg, w.last, DM[this.move].zone);   // ducked or slipped into it
+        else noteWhiff(this); }
     }
     this.prevPts = pts;
   }
   takeHit(m, dmg, last, now, from, zone){
-    this.hp = Math.max(0, this.hp - dmg);
+    this.hp = Math.max(0, this.hp - dmg); this.proc = null; this.root.position.y = 0;
     const heavy = dmg >= 9 || m.heavy;
     this.walking = false;
     if (this.hp <= 0){ this.ko = true; this.fall(now, true); return 'ko'; }
@@ -1343,7 +1429,7 @@ class Fighter {
     return 'hit';
   }
   fall(now, ko){
-    this.state = 'falling'; this.move = null; this.invuln = true; this.walking = false;
+    this.state = 'falling'; this.move = null; this.invuln = true; this.walking = false; this.proc = null; this.root.position.y = 0;
     this.play('knockdown', {fade:0.08, ts:1.1});
     this.lockFrom = now; this.lockUntil = now + 99;
     setTimeout(()=>SFX.fall(), 900);
@@ -1380,17 +1466,58 @@ class Fighter {
       this.lastT = t;
     }
     if (this.slide){ const k = Math.min(1, (now - this.slide.t0)/this.slide.d), e = 1-Math.pow(1-k,2); this.root.position.x = this.slide.from + (this.slide.to-this.slide.from)*e; if (k>=1) this.slide = null; }
+    if (this.proc){
+      if (now >= this.proc.end){ this.proc = null; this.root.position.y = 0; const r = DM[this.move]?.rest ?? 0.2; this.idle(0.22); this.lock(now, r); }
+      else this.applyProc(now);
+    }
     if (this.state==='down' && now >= this.downUntil){
       // carry the fall's travel into the root so the get-up starts where the body landed
       if (this.hips){ const p = new THREE.Vector3(); this.hips.getWorldPosition(p); this.root.position.x = clampX(p.x); }
       this.state = 'getup'; this.play('getup', {fade:0.04, ts:1.25});
     }
   }
+  // ---- evasions: rotate the spine / bend the legs on top of the guard stance, feet kept planted by 2-bone IK ----
+  applyProc(now){
+    const P = this.proc, k = P.holdK ?? Math.min(1, (now - P.t0) / (P.end - P.t0));   // holdK: freeze a pose for checking
+    const w = k < 0.22 ? smooth01(k/0.22) : k > 0.72 ? smooth01((1-k)/0.28) : 1;   // in, hold, out
+    const face = this.face, side = P.side;
+    this.root.position.y = 0; this.root.updateMatrixWorld(true);
+    const X = _px.set(1,0,0), Z = _pz.set(0,0,1);
+    const feet = this.legs().map(l=>l && l[2].getWorldPosition(new THREE.Vector3()));
+    if (P.kind==='slip'){
+      // head slides ~25 cm off the centre line (toward or away from the camera) and dips a little
+      // the shoulders turn with it (a real slip rolls the torso), which also reads from the side camera
+      for (const b of this.spine){ rotWorld(b, X, side*0.16*w); rotWorld(b, Z, -face*0.07*w); rotWorld(b, _py.set(0,1,0), -side*face*0.12*w); }
+      this.lower(0.1*w, feet);
+    } else if (P.kind==='weave'){
+      // bob down and roll across: U-shaped dip, head travels from one side to the other under the strike
+      const dip = Math.sin(Math.PI*Math.min(1, k*1.15)), across = side*(1 - 2*k);
+      for (const b of this.spine){ rotWorld(b, X, across*0.12*w); rotWorld(b, Z, -face*0.13*dip); }
+      this.lower(0.27*dip, feet);
+    } else if (P.kind==='back'){
+      for (const b of this.spine) rotWorld(b, Z, face*0.08*w);  // lean the head back away from the strike
+    } else if (P.kind==='check'){
+      // lift the lead leg, shin turned out to meet the kick
+      const L = this.legs(), hipsW = this.hb.hips.getWorldPosition(new THREE.Vector3());
+      const lead = (L[0] && L[1]) ? ((feet[0].x - feet[1].x)*face > 0 ? 0 : 1) : (L[0] ? 0 : 1), leg = L[lead];
+      if (leg){
+        const out = Math.sign(feet[lead].z - hipsW.z) || (lead ? -1 : 1);
+        aimBone(leg[0], leg[1], new THREE.Vector3(face*0.72, -0.22, out*0.32).normalize(), w);
+        aimBone(leg[1], leg[2], new THREE.Vector3(face*0.28, -1, out*0.12).normalize(), w);
+      }
+    }
+  }
+  legs(){ const H = this.hb; return [[H.lthigh,H.lknee,H.lfoot],[H.rthigh,H.rknee,H.rfoot]].map(l=>l.every(Boolean) ? l : null); }
+  lower(d, feet){
+    if (d < 0.002) return;
+    this.root.position.y = -d; this.root.updateMatrixWorld(true);
+    this.legs().forEach((l,i)=>{ if (l && feet[i]) legIK(l[0], l[1], l[2], feet[i]); });
+  }
   statusText(now){
     switch(this.state){
       case 'intro': case 'bow': return '입장';
       case 'attack': return (DM[this.move]?.ko||'') + ' 중';
-      case 'block': return '막는 중'; case 'dodge': return '피하는 중';
+      case 'block': return '가드'; case 'slip': return '슬립'; case 'weave': return '위빙'; case 'check': return '체크'; case 'backstep': return '백스텝';
       case 'hit': return '충격 · 공격 불가';
       case 'falling': case 'down': return '다운'; case 'getup': return '일어나는 중';
       case 'ko': return 'KO';
@@ -1399,7 +1526,43 @@ class Fighter {
     return this.walking ? (this.walk===this.face ? '전진' : '후퇴') : '준비됨';
   }
 }
+// an evasion that moves you into the strike's path (slip into a hook, duck into a knee) gets hit even without clean contact
+function wrongEvade(def, id, now){
+  const R = def.proc && DEF_RULES[def.state]; if (!R || !R.bad.includes(id)) return false;
+  const k = (now - def.proc.t0) / (def.proc.end - def.proc.t0); return k > 0.06 && k < 0.95;
+}
 function clampX(x){ return Math.max(-ARENA_X, Math.min(ARENA_X, x)); }
+const _px = new THREE.Vector3(), _py = new THREE.Vector3(), _pz = new THREE.Vector3(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion();
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3();
+function smooth01(t){ t = Math.max(0, Math.min(1, t)); return t*t*(3-2*t); }
+// turn a bone by a rotation given in world space (works on any rig, whatever its local axes)
+function rotWorldQ(bone, q){
+  bone.parent.getWorldQuaternion(_q2);
+  _q3.copy(_q2).invert().multiply(q).multiply(_q2);
+  bone.quaternion.premultiply(_q3); bone.updateMatrixWorld(true);
+}
+function rotWorld(bone, axis, ang){ if (Math.abs(ang) < 1e-5) return; rotWorldQ(bone, _q1.setFromAxisAngle(axis, ang)); }
+// point bone→child along dir, blended by w
+function aimBone(bone, child, dir, w){
+  const a = bone.getWorldPosition(_v1), b = child.getWorldPosition(_v2), cur = _v3.subVectors(b, a).normalize();
+  const q = new THREE.Quaternion().setFromUnitVectors(cur, dir); q.slerp(new THREE.Quaternion(), 1 - w);   // partial
+  rotWorldQ(bone, q);
+}
+// analytic 2-bone IK: bend the knee, then swing the thigh, so the foot stays where the clip put it
+function legIK(th, kn, ft, target){
+  const T = th.getWorldPosition(new THREE.Vector3()), K = kn.getWorldPosition(new THREE.Vector3()), F = ft.getWorldPosition(new THREE.Vector3());
+  const a = T.distanceTo(K), b = K.distanceTo(F), c = Math.max(Math.abs(a-b)+1e-3, Math.min(a + b - 1e-3, T.distanceTo(target)));
+  const cur = _v1.subVectors(T, K).angleTo(_v2.subVectors(F, K));
+  const want = Math.acos(Math.max(-1, Math.min(1, (a*a + b*b - c*c)/(2*a*b))));
+  const n = _v4.crossVectors(_v1.subVectors(T, K), _v2.subVectors(F, K));
+  if (n.lengthSq() < 1e-8) n.set(0,0,1); n.normalize();
+  const axis = n.clone(), save = kn.quaternion.clone();
+  rotWorld(kn, axis, want - cur);
+  let F2 = ft.getWorldPosition(new THREE.Vector3());
+  if (Math.abs(T.distanceTo(F2) - c) > 0.01){ kn.quaternion.copy(save); kn.updateMatrixWorld(true); rotWorld(kn, axis, cur - want); F2 = ft.getWorldPosition(new THREE.Vector3()); }
+  const q = new THREE.Quaternion().setFromUnitVectors(_v1.subVectors(F2, T).normalize(), _v2.subVectors(target, T).normalize());
+  rotWorldQ(th, q);
+}
 
 // bodies can't overlap or pass: push apart by the overlap of both the feet and the real hip positions
 function separate(p, c){
@@ -1416,26 +1579,50 @@ function separate(p, c){
   if (p.slide && p.slide.lunge) p.slide = null; if (c.slide && c.slide.lunge) c.slide = null;
 }
 
-function noteWhiff(att){ const L = duel.log || (duel.log = []); L.push(`${att.cpu?'C':'P'}:${att.move}:whiff`); flash(att, '빗나감'); }
+function noteWhiff(att){
+  const L = duel.log || (duel.log = []); L.push(`${att.cpu?'C':'P'}:${att.move}:whiff`); flash(att, '빗나감');
+  const def = att===duel.p ? duel.c : duel.p;
+  if (att.cpu) Brain.noteAtk(att.move, false);
+  else if (def.defFor && def.defFor.id===att.move){ Brain.noteDef(att.move, def.defFor.kind, true); def.defFor = null; }   // its defence made you miss
+}
+// the AI remembers how its defence against your strike went
+function learnDef(def, id, ok){ if (def.cpu && def.defFor && def.defFor.id===id){ Brain.noteDef(id, def.defFor.kind, ok); def.defFor = null; } }
 function resolveHit(att, def, id, dmg, last, zone){
   if (!duel || duel.over) return;
   const m = DM[id], now = duel.time;
   const L = duel.log || (duel.log = []); const note = r=>L.push(`${att.cpu?'C':'P'}:${id}:${r}:${zone}:${(def.x-att.x).toFixed(2)}`);
   if (def.invuln || def.ko){ note('invuln'); return; }
-  if (def.state==='dodge'){ const t = def.cur.time; if (t > 0.05 && t < 0.75){ flash(def, '회피'); note('dodged'); return; } }
+  let mul = 1, tag = '';
+  const R_ = def.proc && DEF_RULES[def.state];
+  if (R_){
+    const k = (now - def.proc.t0) / (def.proc.end - def.proc.t0), active = k > 0.06 && k < 0.86;
+    if (active && (R_.ok==='all' || R_.ok.includes(id))){
+      flash(def, R_.msg); note('evaded'); def.counterUntil = now + 0.9; learnDef(def, id, true);
+      if (def.state==='check' && id==='lowkick'){ att.hp = Math.max(0, att.hp - 3); att.lockUntil = Math.max(att.lockUntil, now + 0.4); flash(att, '정강이에 막힘'); Sound.ready && Sound.clank(); }
+      else Sound.ready && Sound.whoosh(0.3, false);
+      if (att.cpu) Brain.noteAtk(id, false);
+      hud(); return;
+    }
+    if (active && R_.part.includes(id)){ mul = 0.35; tag = '일부 막음'; }
+    else if (active && R_.bad.includes(id)){ mul = 1.25; tag = '잘못 피함'; }
+  }
   if (def.state==='block'){
     const t = def.cur.time, guard = t > 0.08 && t < def.cur.getClip().duration*0.8;
     if (guard && zone!=='low'){
-      def.hp = Math.max(0, def.hp - dmg*0.15); def.knock(m.kb*0.6, att);
+      const chip = id==='roundhouse' ? 0.3 : id==='frontkick'||id==='sidekick'||id==='knee' ? 0.3 : 0.15;
+      def.hp = Math.max(0, def.hp - dmg*chip*att.pow*def.guardMul); def.knock(m.kb*0.6, att);
       def.lockUntil = Math.max(def.lockUntil, now + 0.25 + dmg*0.01);
-      Sound.ready && Sound.clank(); flash(def, '막음'); note('blocked'); hud(); return;
+      Sound.ready && Sound.clank(); flash(def, '가드'); note('blocked'); learnDef(def, id, true); if (att.cpu) Brain.noteAtk(id, false);
+      hud(); if (def.hp <= 0){ def.ko = true; def.fall(now, true); endDuel(att); } return;
     }
   }
-  const counter = def.state==='attack' && def.cur && def.cur.time < (def.hits[def.move]?.[0] ?? 0);
-  const total = dmg * (counter ? 1.3 : 1) * (zone==='head' ? 1.1 : zone==='low' ? 0.85 : 1);
+  const counter = (def.state==='attack' && def.cur && def.cur.time < (def.hits[def.move]?.[0] ?? 0)) || (att.counterUntil > now);
+  if (att.counterUntil > now) att.counterUntil = 0;
+  const total = dmg * mul * att.pow * def.guardMul * (counter ? 1.35 : 1) * (zone==='head' ? 1.1 : zone==='low' ? 0.85 : 1);
+  learnDef(def, id, false); if (att.cpu) Brain.noteAtk(id, true);
   const r = def.takeHit(m, total, last, now, att, zone); note(r);
   SFX.hit(Math.min(1, total/12), zone);
-  if (counter) flash(def, '카운터');
+  if (counter) flash(def, '카운터'); else if (tag) flash(def, tag);
   hud();
   if (r==='ko') endDuel(att);
 }
@@ -1443,14 +1630,19 @@ function flash(f, text){ const el = f.side<0 ? $('dStateL') : $('dStateR'); el.t
 
 // ---------- CPU: picks a technique, walks into its real range, then throws it ----------
 function cpuThink(c, p, now){
-  const D = DIFF[dSet.diff];
+  const D = curAI();
   // a planned guard/dodge waits for the end of hit-stun, as long as it can still beat the strike
   if (c.react && now >= c.react.at){
-    if (c.canAct(now)){ const r = c.react; c.react = null; c.walk = 0; c.start(r.kind, p, now); }
+    if (c.canAct(now)){ const r = c.react; c.react = null; c.walk = 0; if (c.start(r.kind, p, now)) c.defFor = {id:r.id, kind:r.kind}; }
     else if (now > c.react.until) c.react = null;
   }
   if (!c.canAct(now)){ c.walk = 0; return; }
   const gap = c.x - p.x;
+  // a clean evasion leaves the attacker open: answer at once
+  if (c.counterUntil > now && Math.random() < D.punish){
+    const id = ['cross','hook','jab','bodyonetwo'].find(i=>c.actions[i] && now >= (c.ready[i]||0) && gap <= c.reach[i] + 0.45);
+    if (id){ c.counterUntil = 0; c.walk = 0; c.start(id, p, now); return; }
+  }
   if (c.backUntil && now < c.backUntil){ c.walk = +1; return; }
   if (c.plan){
     const want = c.reach[c.plan] + 0.12;
@@ -1466,8 +1658,11 @@ function cpuThink(c, p, now){
   const guess = Habit.predict();
   if (guess && guess.p >= 0.4 && Math.random() < D.read * Math.min(1, guess.p + 0.2)){
     const g = guess.move, ok = id=>c.actions[id] && now >= (c.ready[id]||0);
-    if (g==='block' && ok('lowkick')){ c.plan = 'lowkick'; c.planUntil = now + 2; c.readNote = '막기를 읽음'; return; }   // guard up? go low
-    if (g==='dodge'){ c.nextThink = now + 0.7; c.readNote = null; flash(c, '읽었다'); return; }                          // let the dodge hit air
+    if (g==='block' && ok('lowkick')){ c.plan = 'lowkick'; c.planUntil = now + 2; c.readNote = '가드를 읽음'; return; }   // guard up? go low
+    if ((g==='weave') && ok('knee')){ c.plan = 'knee'; c.planUntil = now + 1.6; c.readNote = '위빙을 읽음'; return; }    // ducking into a knee
+    if ((g==='slip') && ok('hook')){ c.plan = 'hook'; c.planUntil = now + 1.6; c.readNote = '슬립을 읽음'; return; }     // slipping into a hook
+    if ((g==='check') && ok('jab')){ c.plan = 'jab'; c.planUntil = now + 1.4; c.readNote = '체크를 읽음'; return; }      // one leg up: punch
+    if (g==='backstep'){ c.nextThink = now + 0.7; c.readNote = null; flash(c, '읽었다'); return; }                       // let it step into air
     if (g==='back'){ const id = ok('sidekick') ? 'sidekick' : ok('frontkick') ? 'frontkick' : null; if (id){ c.plan = id; c.planUntil = now + 2; c.readNote = '후퇴를 읽음'; return; } }
     if (g==='fwd' && ok('jab')){ c.plan = 'jab'; c.planUntil = now + 1.5; c.readNote = '전진을 읽음'; return; }            // meet the step-in
     if (DM[g] && DM[g].heavy){ c.backUntil = now + 0.5; flash(c, '읽었다'); return; }                                       // step out of the big one
@@ -1477,7 +1672,8 @@ function cpuThink(c, p, now){
   const pool = Object.keys(DM).filter(id=>DM[id].type!=='def' && c.actions[id] && now >= (c.ready[id]||0));
   if (!pool.length) return;
   const w = pool.map(id=>{ const m = DM[id]; let s = m.heavy ? (punish ? 3 : 0.6) : (punish ? 0.8 : 2.2);
-    if (id==='jab'||id==='lowkick') s *= 1.3; if (gap > c.reach[id] + 0.6) s *= 0.7; return s; });
+    if (id==='jab'||id==='lowkick') s *= 1.3; if (gap > c.reach[id] + 0.6) s *= 0.7;
+    return s * (0.4 + 1.6*Brain.atkRate(id)) ** (0.5 + D.know); });   // strikes that have been landing on you get thrown more
   let r = Math.random()*w.reduce((a,b)=>a+b,0), pick = pool[0];
   for (let i=0;i<pool.length;i++){ r -= w[i]; if (r<=0){ pick = pool[i]; break; } }
   c.plan = pick; c.planUntil = now + 2.2;
@@ -1485,14 +1681,33 @@ function cpuThink(c, p, now){
 function cpuOnThreat(c){
   return (att, id, impactAt, guessed=0)=>{
     // a move it saw coming is answered more often and sooner
-    const D = DIFF[dSet.diff], readBoost = D.read * guessed;
-    const chance = Math.min(0.92, D.react + readBoost);
+    const D = curAI(), readBoost = D.read * guessed;
+    Brain.noteSeen(id);
+    // the strikes you lean on most are the ones it has trained against: more reactions, earlier
+    const drill = Math.min(0.35, Brain.share(id) * (0.6 + Brain.exp()));
+    const chance = Math.min(0.95, D.react + readBoost + drill);
+    const T = duel.threats || (duel.threats = []), rec = {id, kind:null};
+    T.push(rec);
     if (Math.random() > chance) return;
     const read = readBoost > 0.15 && Math.random() < readBoost / chance;
-    const at = duel.time + D.delay * (read ? 0.5 : 1);
-    if (impactAt - at < 0.1) return;                             // too late to react
-    const kind = (id==='lowkick' || (DM[id].heavy && Math.random()<0.5)) ? 'dodge' : 'block';
-    if (duel.time >= (c.ready[kind]||0)){ c.react = {at, kind, until: impactAt - 0.1}; if (read) flash(c, '읽었다'); }
+    const at = duel.time + D.delay * (read ? 0.5 : 1) * (1 - drill);
+    if (impactAt - at < 0.08) return;                            // too late to react
+    // pick the defence it believes works best: the coach's rule (stage knowledge) + its own bouts; lower stages guess more
+    const noise = 0.7*(1 - D.know);
+    let best = null, bv = -1;
+    for (const kind of DEFENCES){
+      if (duel.time + 0.05 < (c.ready[kind]||0)) continue;
+      let v = Brain.defValue(id, kind, D.know) + (Math.random()-0.5)*noise;
+      if (kind!=='block') v *= (D.evade>1 ? 1 + (D.evade-1)*0.25 : 1);
+      if (kind==='backstep') v *= 0.85;                          // costs ground: only when nothing better
+      if (v > bv){ bv = v; best = kind; }
+    }
+    if (!best) return;
+    rec.kind = best;
+    // an evasion must be under way when the strike arrives; a guard just has to be up
+    const when = DM[best].proc ? Math.max(at, impactAt - DM[best].dur*0.42) : at;   // centre the evasion on the impact
+    c.react = {at: when, kind:best, until: impactAt - 0.04, id};
+    if (read) flash(c, '읽었다');
   };
 }
 
@@ -1592,7 +1807,8 @@ async function enterDuel(){
   const lightA = new THREE.HemisphereLight(0xffe6c4, 0x3a2a1c, 0.0); scene.add(lightA); D.hemi = lightA;
   D.camFrom = camera.position.clone(); D.tgtFrom = controls.target.clone();
   banner('결투장 준비', '道場');
-  const pKey = dSet.player, cKey = dSet.opp;
+  const pKey = dSet.player, cKey = stageOpponent();
+  D.stage = stageInfo(); D.stageN = Ladder.stage;
   D.loading = Promise.all([fetchChar(pKey), fetchChar(cKey)]);
   D.pKey = pKey; D.cKey = cKey;
   setNames(); buildPad(); hud();
@@ -1601,8 +1817,9 @@ async function enterDuel(){
 }
 function setNames(){
   $('dNameL').textContent = CHARS[dSet.player].ko;
-  $('dNameR').textContent = CHARS[dSet.opp].ko;
-  $('dLvl').textContent = 'CPU · ' + DIFF[dSet.diff].ko;
+  $('dNameR').textContent = CHARS[duel ? duel.cKey : stageOpponent()].ko;
+  const st = duel && duel.stage || stageInfo();
+  $('dLvl').textContent = `CPU · ${st.n}단계 ${st.title}`;
 }
 function buildTimeline(){
   // [start, end, fn(k)] — k runs 0..1 over the span; fired cues run once
@@ -1629,6 +1846,7 @@ async function spawnFighters(){
   D.p = new Fighter(D.pKey, pg, -1, false);
   D.c = new Fighter(D.cKey, cg, +1, true);
   D.c.onThreat = cpuOnThreat(D.c);
+  { const st = D.stage; D.c.maxHp = D.c.hp = st.hp; D.c.pow = st.pow; D.c.guardMul = st.guard; D.c.cdMul = st.speed; }
   for (const f of [D.p, D.c]){ scene.add(f.root); f.play('idle', {loop:true}); }
   D.spawnAt = D.time; D.phase = 'spawn';
   // light pillars
@@ -1651,15 +1869,22 @@ function endDuel(winner){
   D.over = true; D.slowUntil = D.time + 1.2;
   const youWin = winner===D.p;
   banner('KO', youWin ? '승리' : '패배');
+  Brain.endBout(!youWin); D.fromStage = D.stageN; if (youWin) Ladder.win();
   Sound.ready && setTimeout(()=>Sound.gong(true), 300);
   if (youWin) setTimeout(()=>Sound.ready && Sound.sfx('horn', {gain:0.85, wet:0.3}), 1900);
   setTimeout(()=>{ if (duel!==D) return; if (winner.state==='idle' || winner.canAct(D.time)) { winner.state='bow'; winner.play('bow',{fade:.3, ts:1.2}); } }, 1800);
   setTimeout(()=>{ if (duel!==D) return; banner('',''); $('dResTitle').textContent = youWin ? '승리' : '패배';
-    $('dResSub').textContent = `${CHARS[D.pKey].ko} ${Math.round(D.p.hp)} : ${Math.round(D.c.hp)} ${CHARS[D.cKey].ko} · ${Math.round(D.time - D.fightStart)}초`;
-    const tp = Habit.top();
-    $('dHabit').innerHTML = tp ? `컴퓨터가 읽은 버릇: <b>${tp.from.split('>').map(HNAME).join(' → ')} 다음엔 ${HNAME(tp.to)}</b> (${Math.round(tp.p*100)}%)<br><span>기억한 동작 ${Habit.total}개</span> <button type="button" id="dForget">기억 지우기</button>`
-                                : `아직 뚜렷한 버릇을 찾지 못했어요. 싸울수록 컴퓨터가 버릇을 익힙니다.`;
-    const fb = $('dForget'); if (fb) fb.onclick = ()=>{ Habit.reset(); $('dHabit').textContent = '기억을 지웠어요. 다음 결투부터 처음부터 다시 익힙니다.'; };
+    const up = youWin ? (D.fromStage >= 5 ? ' · 챔피언을 이겼습니다! 5단계 정복' : ` · ${D.fromStage + 1}단계로 올라갑니다`) : ` · ${D.fromStage}단계에 다시 도전`;
+    $('dResSub').textContent = `${CHARS[D.pKey].ko} ${Math.round(D.p.hp)} : ${Math.round(D.c.hp)} ${CHARS[D.cKey].ko} · ${Math.round(D.time - D.fightStart)}초` + up;
+    $('dAgain').textContent = youWin && D.fromStage < 5 ? '다음 단계 결투' : '다시 결투';
+    const tp = Habit.top(), bb = Brain.best(), BD = Brain.data;
+    const lines = [];
+    lines.push(`AI 결투 경험 <b>${BD.bouts}판</b> · 경험치 ${Math.round(Brain.exp()*100)}% (반응·예측이 조금씩 빨라짐)`);
+    if (tp) lines.push(`읽은 버릇: <b>${tp.from.split('>').map(HNAME).join(' → ')} 다음엔 ${HNAME(tp.to)}</b> (${Math.round(tp.p*100)}%)`);
+    if (bb.def) lines.push(`배운 방어: 내 <b>${DM[bb.def.id].ko}</b>에는 <b>${DM[bb.def.k].ko}</b> (성공 ${Math.round(bb.def.v*100)}%)`);
+    if (bb.atk) lines.push(`잘 통한 공격: <b>${DM[bb.atk.id].ko}</b> (적중 ${Math.round(bb.atk.v*100)}%)`);
+    $('dHabit').innerHTML = lines.join('<br>') + `<br><button type="button" id="dForget">AI 기억 지우기</button>`;
+    $('dForget').onclick = ()=>{ Habit.reset(); Brain.reset(); $('dHabit').textContent = 'AI의 기억을 지웠어요. 다음 결투부터 처음부터 다시 배웁니다.'; };
     syncSeg(); $('dResult').classList.add('on'); }, 3600);
 }
 function leaveDuel(){
@@ -1785,7 +2010,7 @@ function hud(throttle){
   if (!D.p){ document.querySelectorAll('.d-key').forEach(b=>{ b.classList.add('locked'); b.classList.remove('ready'); }); return; }
   const now = D.time;
   for (const [f, s] of [[D.p,'L'],[D.c,'R']]){
-    $('dHp'+s).style.transform = `scaleX(${f.hp/100})`; $('dHp'+s+'s').style.transform = `scaleX(${f.hp/100})`;
+    $('dHp'+s).style.transform = `scaleX(${f.hp/f.maxHp})`; $('dHp'+s+'s').style.transform = `scaleX(${f.hp/f.maxHp})`;
     const total = Math.max(0.001, f.lockUntil - f.lockFrom), left = Math.max(0, f.lockUntil - now);
     const busy = f.state!=='idle' || left > 0;
     const frac = (f.state==='falling'||f.state==='down'||f.state==='getup'||f.state==='ko') ? 0 : busy ? 1 - Math.min(1, left/total) : 1;
@@ -1810,7 +2035,7 @@ function buildPad(){
     b.type = 'button'; b.className = 'd-key ' + (m.type==='def' ? 'def' : m.type==='kick' ? 'kick' : '') + (m.heavy ? ' heavy' : '');
     b.id = 'dk-'+id; b.innerHTML = `<i></i><b>${m.ko}</b><small>${m.k}</small><u></u>`;
     b.style.setProperty('--o7', PAD_ORDER.indexOf(id)); b.style.setProperty('--o5', PAD5.indexOf(id));
-    b.setAttribute('aria-label', m.ko);
+    b.setAttribute('aria-label', m.ko); if (m.tip) b.title = m.tip;
     b.addEventListener('pointerdown', e=>{ e.preventDefault(); press(id); });
     b.addEventListener('keydown', e=>{ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); press(id); } });
     box.appendChild(b);
@@ -1834,24 +2059,23 @@ function sizePad(){
 new ResizeObserver(()=>sizePad()).observe($('dPad'));
 function syncSeg(){
   document.querySelectorAll('.d-pickP button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===dSet.player));
-  document.querySelectorAll('.d-pickO button').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.k===dSet.opp); b.setAttribute('aria-disabled', b.dataset.k===dSet.player); });
-  document.querySelectorAll('.d-diffS button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.d===dSet.diff));
   try { localStorage.setItem('dojo-duel', JSON.stringify(dSet)); } catch(_){}
+  renderStage();
 }
-function pickDuel(role, k){
-  if (role==='opp' && k===dSet.player) return;            // no mirror match
-  dSet[role] = k;
-  if (dSet.opp===dSet.player){ const i = CORDER.indexOf(k); dSet.opp = CORDER[(i+1)%CORDER.length]; }
-  syncSeg();
+function renderStage(){
+  const n = Ladder.stage, st = stageInfo(n), opp = stageOpponent(n), e = Brain.exp();
+  const bar = (lab, v)=>`<span>${lab}</span><s><u style="width:${Math.round(Math.max(0.05, Math.min(1, v))*100)}%"></u></s>`;
+  const html = `<div class="pips">${STAGES.map(x=>`<i class="${x.n<n?'on':x.n===n?'cur':''}"></i>`).join('')}</div>
+    <div class="row"><span><b>${n}단계 / 5 · ${st.title}</b></span><span>${Ladder.cleared ? '정복 ✓' : ''}</span></div>
+    <div>상대: <b>${CHARS[opp].ko}</b> — ${st.note}</div>
+    <div class="bars">${bar('힘', (st.pow-0.8)/0.5)}${bar('수비', (1.3-st.guard)/0.6)}${bar('반응', st.react + 0.1*e)}${bar('체력', (st.hp-80)/60)}${bar('AI 경험', e)}</div>
+    <div class="row"><span>AI는 판마다 배우며 강해집니다 (${Brain.data.bouts}판)</span>${n>1?'<button type="button" class="d-reset">1단계부터</button>':''}</div>`;
+  document.querySelectorAll('.d-stage').forEach(el=>{ el.innerHTML = html; const r = el.querySelector('.d-reset'); if (r) r.onclick = ()=>{ Ladder.reset(); renderStage(); }; });
 }
-document.querySelectorAll('.d-pickP, .d-pickO').forEach(el=>{
-  const role = el.classList.contains('d-pickP') ? 'player' : 'opp';
+function pickDuel(role, k){ dSet.player = k; syncSeg(); }
+document.querySelectorAll('.d-pickP').forEach(el=>{
   el.innerHTML = CORDER.map(k=>`<button type="button" data-k="${k}"><i class="sw-${k}" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>${CHARS[k].ko}</button>`).join('');
-  el.querySelectorAll('button').forEach(b=>b.onclick = ()=>pickDuel(role, b.dataset.k));
-});
-document.querySelectorAll('.d-diffS').forEach(el=>{
-  el.innerHTML = Object.keys(DIFF).map(d=>`<button type="button" data-d="${d}">${DIFF[d].ko}</button>`).join('');
-  el.querySelectorAll('button').forEach(b=>b.onclick = ()=>{ dSet.diff = b.dataset.d; syncSeg(); });
+  el.querySelectorAll('button').forEach(b=>b.onclick = ()=>pickDuel('player', b.dataset.k));
 });
 syncSeg();
 $('dAgain').onclick = ()=>restartDuel();
@@ -1874,7 +2098,7 @@ addEventListener('keyup', e=>{ const k = e.key.toLowerCase(); if (k==='arrowleft
 addEventListener('blur', ()=>{ held.l = held.r = false; syncMove(); });
 const DKEYS = Object.fromEntries(Object.entries(DM).map(([id,m])=>[m.k.toLowerCase(), id]));
 addEventListener('keydown', e=>{ if (!duel) return; const id = DKEYS[e.key.toLowerCase()]; if (id){ e.preventDefault(); e.stopImmediatePropagation(); press(id); } }, true);
-Object.defineProperties(window.__dojo, {duel:{get:()=>duel}, dset:{get:()=>dSet}, habit:{get:()=>Habit}});
+Object.defineProperties(window.__dojo, {duel:{get:()=>duel}, dset:{get:()=>dSet}, habit:{get:()=>Habit}, DM:{get:()=>DM}, Brain:{get:()=>Brain}, Ladder:{get:()=>Ladder}, endDuel:{get:()=>endDuel}, rule:{get:()=>ruleScore}});
 
 loadCharacter(startChar);
 </script>
